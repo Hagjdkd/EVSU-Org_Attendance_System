@@ -1,16 +1,14 @@
 <?php
 session_start();
-require '../conn/conn.php'; // Ensure this file connects to your database
+require '../conn/conn.php'; // Database connection
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    // Retrieve form data
     $student_id = $_POST['student_id'];
     $points = (int) $_POST['points'];
     $action = $_POST['action'];
     $info = $_POST['info'];
 
     try {
-        // Begin a transaction
         $conn->beginTransaction();
 
         if ($action == 'add_single' || $action == 'add_all') {
@@ -28,31 +26,38 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $stmt = $conn->prepare("UPDATE tbl_attendance SET att_point = att_point + ? WHERE student_id = ?");
             $stmt->execute([$newAttPoints, $student_id]);
 
-            $stmt = $conn->prepare("INSERT INTO p_history(student_id, type, points, action) VALUES (?, ?, ?, ?)");
+            $stmt = $conn->prepare("INSERT INTO p_history (student_id, type, points, action) VALUES (?, ?, ?, ?)");
             $stmt->execute([$student_id, $type, $points, $info]);
         } elseif ($action == 'add_all' || $action == 'deduct_all') {
             // Update points for all students
             $stmt = $conn->prepare("UPDATE tbl_attendance SET att_point = att_point + ?");
             $stmt->execute([$newAttPoints]);
 
-            // Insert history for all students
             $stmt = $conn->prepare("SELECT student_id FROM tbl_student");
             $stmt->execute();
             $students = $stmt->fetchAll(PDO::FETCH_COLUMN);
 
-            $stmt = $conn->prepare("INSERT INTO p_history(student_id, type, points, action) VALUES (?, ?, ?, ?)");
+            // Log one entry for system-wide update
+            $stmt = $conn->prepare("INSERT INTO p_history (student_id, type, points, action) VALUES (?, ?, ?, ?)");
             $stmt->execute(['00-00-00000', $type, $points, $info]);
         }
 
-        // Commit the transaction
         $conn->commit();
 
-        // Redirect or inform the user of success
-        echo "Points updated successfully.";
+        // Redirect with success message
+        echo "<script>
+                alert('Points updated successfully.');
+                window.location.href = '../admin/masterlist.php';
+              </script>";
+        exit;
+
     } catch (Exception $e) {
-        // Rollback the transaction on error
         $conn->rollBack();
-        echo "Failed to update points: " . $e->getMessage();
+        echo "<script>
+                alert('Failed to update points: " . addslashes($e->getMessage()) . "');
+                window.history.back();
+              </script>";
+        exit;
     }
 }
 ?>

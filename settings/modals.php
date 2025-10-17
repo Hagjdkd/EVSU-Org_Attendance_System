@@ -43,8 +43,8 @@
                             id="studentID"
                             name="student_id"
                             readonly
-                            placeholder="XX-XX-XXXXX"
-                            maxlength="11"
+                            placeholder="XXXX-XXXXX"
+                            maxlength="10"
                         >
                         <div id="studentIDError" class="text-danger" style="display: none;">Invalid student ID.</div>
                     </div>
@@ -111,7 +111,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     
-                    <h3 class="modal-title" id="aboutUsModalLabel"><img src="../img/org_logo.png" alt="CTEAS-SSC Logo" class="rounded-circle" width="50" height="50" style="box-shadow: 0 0 10px #D00000;"> CTEAS-SSC 2024!</h3>
+                    <h3 class="modal-title" id="aboutUsModalLabel"><img src="../img/org_logo.png" alt="CTEAS-SSC Logo" class="rounded-circle" width="50" height="50" style="box-shadow: 0 0 10px #D00000;"> BSIT SSG 2025!</h3>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
@@ -121,7 +121,23 @@
                     <p>Who worked hand in hand to plan everything out.</p>
                     <br>
                     <h4>President</h4>
-                    <p>EMMAN VILLARINO A.</p>
+                    <p>JOHN ROQUE ABINA</p>
+                    <h4>Vice-President</h4>
+                    <p>GREG ANTOYA</p>
+                    <h4>Senators</h4>
+                    <p>Rommel Del Rosario</p>
+                    <p>Arantia Grabriola</p>
+                    <h4>BSIT-REPRESENTATIVE</h4>
+                    <p>Meljam Torrecampo</p>
+                    <h4>Commissioners</h4>
+                    <p>Christian Coqiat</p>
+                    <p>Miken Karl de Dios</p>
+                    <p>Rai Anjela</p>
+                    <p>Ian Lauzon</p>
+                    <p>Adrian Jaoud Trinidad</p>
+                    <p>Brint Jim</p>
+                    <p>Nicole Vacal</p>
+                    <p>Emman Villarino</p>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
@@ -260,7 +276,7 @@
                     <!-- Department -->
                     <div class="form-group">
                         <label for="course">College:</label>
-                        <input type="text" class="form-control" id="course" name="course" value="CTEAS" required readonly>
+                        <input type="text" class="form-control" id="course" name="course" value="" required readonly>
                     </div>
 
                     <!-- Year -->
@@ -361,7 +377,7 @@ function validateStudentID() {
     const errorDiv = document.getElementById('student_IDError');
 
     // Validate the format
-    const pattern = /^\d{2}-\d{2}-\d{5}$/;
+    const pattern = /^\d{4}-\d{5}$/;
     if (pattern.test(studentID)) {
         errorDiv.style.display = 'none';
         return true;
@@ -375,28 +391,21 @@ document.getElementById('student_ID').addEventListener('input', function (event)
     let input = event.target;
     let value = input.value;
 
-    // Remove all non-numeric and non-dash characters
+    // Remove all non-numeric characters
     value = value.replace(/[^0-9]/g, '');
 
-    // Format value with dashes
+    // Format as 2023-08861
     let formattedValue = '';
     if (value.length > 0) {
-        formattedValue += value.slice(0, 2);
-    }
-    if (value.length > 2) {
-        formattedValue += '-' + value.slice(2, 4);
+        formattedValue += value.slice(0, 4);
     }
     if (value.length > 4) {
         formattedValue += '-' + value.slice(4, 9);
     }
 
-    // Set the formatted value
     input.value = formattedValue;
-
-    // Validate the format
     validateStudentID();
 });
-
 // Restrict input to numbers and dashes only
 document.getElementById('student_ID').addEventListener('keypress', function (event) {
     const allowedChars = /[0-9-]/;
